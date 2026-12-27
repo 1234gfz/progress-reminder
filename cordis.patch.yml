@@ -1,0 +1,6 @@
+- insert:
+    - id: progress-reminder
+      name: '@local/progress-reminder'
+      config:
+        enabled: true
+        every: 6

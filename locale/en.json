@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Progress reminder",
+    "description": "Reminds the model every N steps to report its progress to you instead of working silently."
+  }
+}
