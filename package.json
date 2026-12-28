@@ -1,6 +1,6 @@
 {
   "name": "@local/progress-reminder",
-  "version": "1.2.0",
+  "version": "1.2.3",
   "private": true,
   "type": "module",
   "description": "每过 N 步提醒模型向用户汇报当前进度",
