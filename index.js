@@ -161,9 +161,7 @@ export function apply(ctx, config) {
   })
 
   // 配置面板的后端：读取 / 保存本插件的 config。
-  const webServer = ctx.get('webServer')
-  const editor = ctx.get('configEditor')
-  const entry = ctx.fiber?.entry
+  const webServer = ctx.webServer ?? ctx.get('webServer')
   if (!webServer) return
 
   ctx.effect(() =>
@@ -174,6 +172,9 @@ export function apply(ctx, config) {
         try {
           const url = new URL(req.url || '/', 'http://localhost')
           const action = url.searchParams.get('action') || (req.method === 'POST' ? 'save' : 'config')
+          // 延迟到请求时再取：启动早期这两个服务可能还没就绪，提前取会拿到 undefined。
+          const editor = ctx.get('configEditor')
+          const entry = ctx.fiber?.entry
 
           const readEffective = () => {
             if (!editor || !entry) return current
